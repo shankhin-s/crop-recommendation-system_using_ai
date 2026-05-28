@@ -461,6 +461,53 @@ def build_explainability(soil, temperature, humidity, rainfall):
     }
 
 
+def metric_comment(metric_name, score, soil):
+    """Return compact dynamic explanation text by score band."""
+    if metric_name == "Soil Suitability":
+        if score >= 75:
+            return f"{soil} strongly supports this crop."
+        if score >= 45:
+            return f"{soil} is moderately suitable for this crop."
+        return f"{soil} has weak compatibility for this crop."
+
+    if metric_name == "Rainfall Suitability":
+        if score >= 75:
+            return "Current rainfall is within a strong suitability range."
+        if score >= 45:
+            return "Current rainfall is close to the preferred range."
+        return "Current rainfall is lower or higher than the ideal range."
+
+    if metric_name == "Humidity Match":
+        if score >= 75:
+            return "Humidity strongly matches crop requirements."
+        if score >= 45:
+            return "Humidity partially matches crop requirements."
+        return "Humidity has weak suitability for this crop."
+
+    if metric_name == "Temperature Match":
+        if score >= 75:
+            return "Temperature is close to optimal growth conditions."
+        if score >= 45:
+            return "Temperature is moderately suitable for healthy growth."
+        return "Temperature is far from the optimal growth range."
+
+    return "Suitability is based on input match quality."
+
+
+def build_explainability_details(explainability_scores, soil):
+    """Build explainability cards with percentage + dynamic explanation."""
+    details = []
+    for label, value in explainability_scores.items():
+        details.append(
+            {
+                "label": label,
+                "value": value,
+                "comment": metric_comment(label, value, soil),
+            }
+        )
+    return details
+
+
 def build_result_translations(best_crop, reason_points, alternatives, details):
     """Create translated result content for instant frontend language switching."""
     translated = {}
@@ -508,6 +555,7 @@ def recommend():
     best_crop = sorted_crops[0][0]
     alternatives = [name for name, _ in sorted_crops[1:4]]
     explainability = build_explainability(soil, temperature, humidity, rainfall)
+    explainability_details = build_explainability_details(explainability, soil)
 
     context = {
         "recommended_crop": best_crop,
@@ -515,6 +563,7 @@ def recommend():
         "reason_points": crop_reasons[best_crop] or ["This crop matches most of your input factors."],
         "alternatives": alternatives,
         "explainability": explainability,
+        "explainability_details": explainability_details,
         "inputs": {
             "soil": soil,
             "season": season,

@@ -74,23 +74,24 @@
         </div>
         <div class="glass explain-card">
             <div class="circle-grid">
-                {% for label, value in explainability.items() %}
+                {% for item in explainability_details %}
                 <div class="circle-item">
-                    <div class="circle-meter" style="--val: {{ value }};">
-                        <span>{{ value }}%</span>
+                    <div class="circle-meter" style="--val: {{ item.value }};">
+                        <span>{{ item.value }}%</span>
                     </div>
-                    <p>{{ label }}</p>
+                    <p class="metric-title">{{ item.label }}</p>
+                    <p class="metric-note">{{ item.comment }}</p>
                 </div>
                 {% endfor %}
             </div>
-            {% for label, value in explainability.items() %}
+            {% for item in explainability_details %}
             <div class="bar-block">
                 <div class="bar-label">
-                    <span>{{ label }}</span>
-                    <span>{{ value }}%</span>
+                    <span>{{ item.label }}</span>
+                    <span>{{ item.value }}%</span>
                 </div>
                 <div class="bar-track">
-                    <div class="bar-fill" style="width: {{ value }}%;"></div>
+                    <div class="bar-fill" style="width: {{ item.value }}%;"></div>
                 </div>
             </div>
             {% endfor %}

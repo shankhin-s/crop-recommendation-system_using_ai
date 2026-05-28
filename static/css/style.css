@@ -427,6 +427,20 @@ select option {
     text-align: center;
 }
 
+.metric-title {
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.22rem;
+}
+
+.metric-note {
+    font-size: 0.82rem;
+    line-height: 1.35;
+    color: var(--muted);
+    max-width: 190px;
+    margin: 0 auto;
+}
+
 .circle-meter {
     --deg: calc(var(--val) * 3.6deg);
     width: 92px;
