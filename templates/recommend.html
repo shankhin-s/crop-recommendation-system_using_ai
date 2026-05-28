@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block title %}Crop Analysis | AgriXplain AI{% endblock %}
+{% block content %}
+<section class="section">
+    <div class="container">
+        <div class="section-head">
+            <h1 data-i18n="recommend_title">Crop Recommendation Form</h1>
+            <p data-i18n="recommend_subtitle">Enter farm conditions to receive explainable crop suggestions.</p>
+        </div>
+
+        <form action="{{ url_for('recommend') }}" method="POST" class="glass form-card">
+            <!-- Soil and season dropdown inputs -->
+            <div class="form-grid">
+                <div class="input-group">
+                    <label for="soil_type">Soil Type</label>
+                    <select id="soil_type" name="soil_type" required>
+                        <option value="">Select Soil Type</option>
+                        <option>Black Soil</option>
+                        <option>Red Soil</option>
+                        <option>Sandy Soil</option>
+                        <option>Clay Soil</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="season">Season</label>
+                    <select id="season" name="season" required>
+                        <option value="">Select Season</option>
+                        <option>Summer</option>
+                        <option>Winter</option>
+                        <option>Monsoon</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Range sliders with real-time value labels -->
+            <div class="input-group">
+                <label for="temperature">Temperature (°C): <span id="temp-val">26</span></label>
+                <input type="range" id="temperature" name="temperature" min="0" max="50" value="26">
+            </div>
+
+            <div class="input-group">
+                <label for="humidity">Humidity (%): <span id="hum-val">60</span></label>
+                <input type="range" id="humidity" name="humidity" min="0" max="100" value="60">
+            </div>
+
+            <div class="input-group">
+                <label for="rainfall">Rainfall (mm): <span id="rain-val">120</span></label>
+                <input type="range" id="rainfall" name="rainfall" min="0" max="350" value="120">
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary" data-i18n="recommend_button">Generate Recommendation</button>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

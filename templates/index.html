@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% block title %}Home | AgriXplain AI{% endblock %}
+{% block content %}
+<section class="hero section">
+    <div class="container hero-grid">
+        <div class="hero-text fade-in">
+            <span class="pill">IEEE-Inspired Explainable Decision Support</span>
+            <h1>Explainable AI-Based Crop Recommendation System</h1>
+            <p>
+                Smart farming support system that recommends crops with understandable reasoning.
+                Built for farmer usability, sustainability, and practical decision-making.
+            </p>
+            <div class="hero-actions">
+                <a href="{{ url_for('recommend') }}" class="btn btn-primary">Start Analysis</a>
+                <a href="{{ url_for('about') }}" class="btn btn-ghost">Explore Project</a>
+            </div>
+        </div>
+        <div class="hero-visual glass fade-in delay">
+            <img src="{{ url_for('static', filename='images/hero-farm.svg') }}" alt="Smart farming illustration">
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <h2>Platform Features</h2>
+        <div class="card-grid">
+            <article class="card">🤖 <h3>AI Crop Recommendation</h3><p>Rule-driven recommendation engine based on key agro factors.</p></article>
+            <article class="card">🔍 <h3>Explainable Results</h3><p>Every recommendation clearly explains why the crop is suggested.</p></article>
+            <article class="card">🌱 <h3>Alternative Crop Suggestions</h3><p>Backup options give flexibility for market and weather changes.</p></article>
+            <article class="card">🧑‍🌾 <h3>Farmer-Friendly Interface</h3><p>Simple, clear language with practical agricultural insights.</p></article>
+            <article class="card">📊 <h3>Smart Decision Support</h3><p>Input-to-insight workflow with confidence-style visual indicators.</p></article>
+            <article class="card">♻️ <h3>Sustainable Farming</h3><p>Encourages resource-aware and climate-resilient crop planning.</p></article>
+        </div>
+    </div>
+</section>
+
+<section class="section unique-section">
+    <div class="container">
+        <h2>Why Our Project Is Unique</h2>
+        <div class="two-col">
+            <div class="glass pad">
+                <h3>From Black Box to Explainable Support</h3>
+                <p>Most existing systems output only a crop name. Our system explains the reason behind the recommendation in farmer-friendly language.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <h2>SDG Goals Supported</h2>
+        <div class="card-grid">
+            <article class="card"><h3>🎯 SDG 1: No Poverty</h3><p>Supports better farm planning to improve productivity and income.</p></article>
+            <article class="card"><h3>🍛 SDG 2: Zero Hunger</h3><p>Promotes optimized crop decisions for stable food production.</p></article>
+            <article class="card"><h3>🧾 SDG 12: Responsible Consumption</h3><p>Encourages better use of water, fertilizer, and farm resources.</p></article>
+            <article class="card"><h3>🌍 SDG 13: Climate Action</h3><p>Improves climate-aware planning through environmental factors.</p></article>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <h2>Smart Farming Benefits</h2>
+        <div class="stats-grid">
+            <div class="stat-card"><h3 class="count" data-target="92">0</h3><p>Farmer clarity score with explainable outputs</p></div>
+            <div class="stat-card"><h3 class="count" data-target="8">0</h3><p>Major crop options supported</p></div>
+            <div class="stat-card"><h3 class="count" data-target="4">0</h3><p>Core environmental factors analyzed</p></div>
+            <div class="stat-card"><h3 class="count" data-target="100">0</h3><p>Rule-based and beginner-friendly logic</p></div>
+        </div>
+    </div>
+</section>
+{% endblock %}

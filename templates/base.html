@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}XAI Crop Recommender{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Full-page loader animation -->
+    <div id="page-loader" class="loader-wrap">
+        <div class="loader-ring"></div>
+        <p>Preparing smart farming dashboard...</p>
+    </div>
+
+    <!-- Sticky modern navbar -->
+    <header class="nav-wrap">
+        <nav class="nav container">
+            <a href="{{ url_for('home') }}" class="brand">AgriXplain AI</a>
+            <button id="menu-btn" class="menu-btn" aria-label="Toggle Menu">☰</button>
+            <ul id="nav-links" class="nav-links">
+                <li><a href="{{ url_for('home') }}" data-i18n="nav_home">Home</a></li>
+                <li><a href="{{ url_for('recommend') }}" data-i18n="nav_analysis">Start Analysis</a></li>
+                <li><a href="{{ url_for('about') }}" data-i18n="nav_about">About</a></li>
+            </ul>
+            <div class="nav-actions">
+                <select id="language-select" class="theme-toggle language-select" title="Select Language">
+                    <option value="en">English</option>
+                    <option value="hi">Hindi</option>
+                    <option value="kn">Kannada</option>
+                </select>
+                <button id="theme-toggle" class="theme-toggle" title="Toggle Theme">🌙</button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Clean and professional footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div>
+                <h3 data-i18n="footer_title">Explainable AI-Based Crop Recommendation System</h3>
+                <p data-i18n="footer_desc">Interdisciplinary Project focused on smart farming and explainable crop recommendation systems.</p>
+            </div>
+            <div>
+                <h4>Academic Info</h4>
+                <p>Team: Aira, Shankhin, Sumith</p>
+                <p>Department: AIML 6</p>
+                <p>College: BMSIT</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
