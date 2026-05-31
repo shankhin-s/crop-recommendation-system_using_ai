@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% block page_id %}result{% endblock %}
 {% block title %}Recommendation Result | AgriXplain AI{% endblock %}
 {% block content %}
 <section class="section">
@@ -6,6 +7,27 @@
         <div class="section-head">
             <h1 data-i18n="result_title">Recommendation Result</h1>
             <p data-i18n="result_subtitle">Clear suggestion with explainable factor contribution.</p>
+        </div>
+        <div class="glass rank-card">
+            <h3 data-i18n="result_rank_title">Suitability Ranking</h3>
+            <table class="rank-table">
+                <thead>
+                    <tr>
+                        <th data-i18n="rank">Rank</th>
+                        <th data-i18n="crop">Crop</th>
+                        <th data-i18n="score">Suitability Score</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in ranking[:3] %}
+                    <tr>
+                        <td>{{ row.rank }}</td>
+                        <td>{{ row.crop }}</td>
+                        <td>{{ row.score }}%</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
         </div>
 
         <div class="result-layout">
@@ -15,7 +37,7 @@
                     <img src="{{ url_for('static', filename=details.image) }}" alt="{{ recommended_crop }} image">
                     <div>
                         <h3 id="result-crop-name">{{ recommended_crop }}</h3>
-                        <p class="muted">Input Context: {{ inputs.soil }}, {{ inputs.season }}, {{ inputs.temperature }}°C, {{ inputs.humidity }}% humidity, {{ inputs.rainfall }} mm rainfall.</p>
+                        <p class="muted" id="result-input-context">{{ inputs.soil }}, {{ inputs.season }}, {{ inputs.temperature }}°C, {{ inputs.humidity }}% humidity, {{ inputs.rainfall }} mm rainfall.</p>
                     </div>
                 </div>
 
@@ -42,12 +64,13 @@
                 <p id="result-fertilizer">{{ details.fertilizer }}</p>
 
                 <h3 data-i18n="result_climate">Suitable Climate</h3>
-                <p>{{ details.climate }}</p>
+                <p id="result-climate">{{ details.climate }}</p>
 
                 <h3 data-i18n="result_soil">Soil Compatibility</h3>
-                <p>{{ details.soil_match | join(', ') }}</p>
+                <p id="result-soil">{{ details.soil_match | join(', ') }}</p>
 
                 <form action="{{ url_for('export_pdf') }}" method="POST" class="pdf-form">
+                    <input type="hidden" id="pdf-lang" name="lang" value="en">
                     <input type="hidden" id="pdf-crop" name="recommended_crop" value="{{ recommended_crop }}">
                     <input type="hidden" name="soil" value="{{ inputs.soil }}">
                     <input type="hidden" name="season" value="{{ inputs.season }}">
@@ -56,10 +79,15 @@
                     <input type="hidden" name="rainfall" value="{{ inputs.rainfall }}">
                     <input type="hidden" id="pdf-water" name="water" value="{{ details.water }}">
                     <input type="hidden" id="pdf-fertilizer" name="fertilizer" value="{{ details.fertilizer }}">
-                    <input type="hidden" name="climate" value="{{ details.climate }}">
+                    <input type="hidden" id="pdf-climate" name="climate" value="{{ details.climate }}">
+                    <input type="hidden" name="soil_compatibility" value="{{ details.soil_match | join(', ') }}">
                     <input type="hidden" id="pdf-alternatives" name="alternatives" value="{{ alternatives | join(', ') }}">
                     <input type="hidden" id="pdf-reasons" name="reasons" value="{{ reason_points | join(' | ') }}">
-                    <button type="submit" class="btn btn-primary wide-btn">Download PDF Report</button>
+                    <input type="hidden" id="pdf-ranking-rows" name="ranking_rows" value="{% for row in ranking[:3] %}{{ row.rank }}~{{ row.crop }}~{{ row.score }}{% if not loop.last %}|{% endif %}{% endfor %}">
+                    <input type="hidden" id="pdf-explain-rows" name="explain_rows" value="{% for item in explainability_details %}{{ item.label }}~{{ item.value }}~{{ item.comment }}{% if not loop.last %}|{% endif %}{% endfor %}">
+                    <input type="hidden" id="pdf-best-summary" name="best_summary" value="{{ recommendation_summary }}">
+                    <input type="hidden" id="pdf-alternative-details" name="alternative_details" value="{% for alt in alternative_details %}{{ alt.crop }}~{{ alt.score }}~{{ alt.note }}{% if not loop.last %}|{% endif %}{% endfor %}">
+                    <button type="submit" class="btn btn-primary wide-btn" data-i18n="download_pdf">Download PDF Report</button>
                 </form>
             </article>
         </div>
@@ -69,8 +97,8 @@
 <section class="section">
     <div class="container">
         <div class="section-head">
-            <h2>Why This Crop?</h2>
-            <p>Explainability indicators for the final recommendation.</p>
+            <h2 data-i18n="why_crop_title">Why This Crop?</h2>
+            <p data-i18n="why_crop_subtitle">Explainability indicators for the final recommendation.</p>
         </div>
         <div class="glass explain-card">
             <div class="circle-grid">
@@ -87,7 +115,7 @@
             {% for item in explainability_details %}
             <div class="bar-block">
                 <div class="bar-label">
-                    <span>{{ item.label }}</span>
+                    <span class="bar-label-name">{{ item.label }}</span>
                     <span>{{ item.value }}%</span>
                 </div>
                 <div class="bar-track">

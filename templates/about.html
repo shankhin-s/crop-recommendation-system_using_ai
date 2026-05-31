@@ -1,36 +1,37 @@
 {% extends 'base.html' %}
+{% block page_id %}about{% endblock %}
 {% block title %}About Project | AgriXplain AI{% endblock %}
 {% block content %}
 <section class="section">
     <div class="container">
         <div class="section-head">
-            <h1>About the Project</h1>
-            <p>Beginner-friendly explainable smart farming decision support system.</p>
+            <h1 data-i18n="about_title">About the Project</h1>
+            <p data-i18n="about_subtitle">Beginner-friendly explainable smart farming decision support system.</p>
         </div>
         <div class="about-grid">
             <article class="glass pad">
-                <h3>Project Objective</h3>
-                <p>To recommend suitable crops based on soil type, temperature, humidity, rainfall, and season using simple rule-based logic.</p>
+                <h3 data-i18n="about_obj_title">Project Objective</h3>
+                <p data-i18n="about_obj_text">To recommend suitable crops based on soil type, temperature, humidity, rainfall, and season using simple rule-based logic.</p>
             </article>
             <article class="glass pad">
-                <h3>Problem Statement</h3>
-                <p>Farmers often receive technical recommendations without clear explanation. This can reduce trust and adoption in real-world use.</p>
+                <h3 data-i18n="about_problem_title">Problem Statement</h3>
+                <p data-i18n="about_problem_text">Farmers often receive technical recommendations without clear explanation. This can reduce trust and adoption in real-world use.</p>
             </article>
             <article class="glass pad">
-                <h3>Existing System Limitations</h3>
-                <p>Most existing systems behave like black-box models and do not provide understandable outputs for farmers.</p>
+                <h3 data-i18n="about_limit_title">Existing System Limitations</h3>
+                <p data-i18n="about_limit_text">Most existing systems behave like black-box models and do not provide understandable outputs for farmers.</p>
             </article>
             <article class="glass pad">
-                <h3>Project Novelty</h3>
-                <p>Our system provides recommendation + clear reason + alternative options + practical cultivation guidance in one dashboard.</p>
+                <h3 data-i18n="about_novel_title">Project Novelty</h3>
+                <p data-i18n="about_novel_text">Our system provides recommendation + clear reason + alternative options + practical cultivation guidance in one dashboard.</p>
             </article>
             <article class="glass pad">
-                <h3>Explainable AI Concept</h3>
-                <p>Instead of only predicting, the model explains factor contribution such as rainfall suitability and humidity match.</p>
+                <h3 data-i18n="about_xai_title">Explainable AI Concept</h3>
+                <p data-i18n="about_xai_text">Instead of only predicting, the model explains factor contribution such as rainfall suitability and humidity match.</p>
             </article>
             <article class="glass pad">
-                <h3>IEEE-Inspired Approach</h3>
-                <p>Inspired by research directions in explainable agriculture intelligence and farmer-oriented decision support systems.</p>
+                <h3 data-i18n="about_ieee_title">IEEE-Inspired Approach</h3>
+                <p data-i18n="about_ieee_text">Inspired by research directions in explainable agriculture intelligence and farmer-oriented decision support systems.</p>
             </article>
         </div>
     </div>

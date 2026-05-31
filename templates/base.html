@@ -6,33 +6,33 @@
     <title>{% block title %}XAI Crop Recommender{% endblock %}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
-<body>
+<body data-page="{% block page_id %}home{% endblock %}">
     <!-- Full-page loader animation -->
     <div id="page-loader" class="loader-wrap">
         <div class="loader-ring"></div>
-        <p>Preparing smart farming dashboard...</p>
+        <p data-i18n="loader_text">Preparing smart farming dashboard...</p>
     </div>
 
     <!-- Sticky modern navbar -->
     <header class="nav-wrap">
         <nav class="nav container">
-            <a href="{{ url_for('home') }}" class="brand">AgriXplain AI</a>
-            <button id="menu-btn" class="menu-btn" aria-label="Toggle Menu">☰</button>
+            <a href="{{ url_for('home') }}" class="brand" data-i18n="brand">AgriXplain AI</a>
+            <button id="menu-btn" class="menu-btn" aria-label="Toggle Menu" data-i18n-aria="menu_aria">☰</button>
             <ul id="nav-links" class="nav-links">
                 <li><a href="{{ url_for('home') }}" data-i18n="nav_home">Home</a></li>
                 <li><a href="{{ url_for('recommend') }}" data-i18n="nav_analysis">Start Analysis</a></li>
                 <li><a href="{{ url_for('about') }}" data-i18n="nav_about">About</a></li>
             </ul>
             <div class="nav-actions">
-                <select id="language-select" class="theme-toggle language-select" title="Select Language">
-                    <option value="en">English</option>
-                    <option value="hi">Hindi</option>
-                    <option value="kn">Kannada</option>
+                <select id="language-select" class="theme-toggle language-select" title="Select Language" data-i18n-title="lang_title">
+                    <option value="en" data-i18n="lang_en">English</option>
+                    <option value="hi" data-i18n="lang_hi">Hindi</option>
+                    <option value="kn" data-i18n="lang_kn">Kannada</option>
                 </select>
-                <button id="theme-toggle" class="theme-toggle" title="Toggle Theme">🌙</button>
+                <button id="theme-toggle" class="theme-toggle" title="Toggle Theme" data-i18n-title="theme_title">🌙</button>
             </div>
         </nav>
     </header>
@@ -49,10 +49,10 @@
                 <p data-i18n="footer_desc">Interdisciplinary Project focused on smart farming and explainable crop recommendation systems.</p>
             </div>
             <div>
-                <h4>Academic Info</h4>
-                <p>Team: Aira, Shankhin, Sumith</p>
-                <p>Department: AIML 6</p>
-                <p>College: BMSIT</p>
+                <h4 data-i18n="academic_info">Academic Info</h4>
+                <p data-i18n="team_line">Team: Aira, Shankhin, Sumith</p>
+                <p data-i18n="department_line">Department: AIML 6</p>
+                <p data-i18n="college_line">College: BMSIT</p>
             </div>
         </div>
     </footer>
