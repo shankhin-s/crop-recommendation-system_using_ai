@@ -1,5 +1,5 @@
 """
-Explainable AI-Based Crop Recommendation System
+AI-Based Crop Recommendation System
 -----------------------------------------------
 Simple Flask app using beginner-friendly rule-based logic.
 """
